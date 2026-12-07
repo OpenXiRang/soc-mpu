@@ -20,6 +20,11 @@ SRC = [
     "  sw   t0, 0x7F0(a0)",
     "  csrrs t1, 0xF14, zero",   # mhartid，测试台喂 1 进去
     "  sw   t1, 0x7F4(a0)",
+    "  lui  a2, 0x10001",        # uart0 基址 0x1000_1000，读自发现头
+    "  lw   t2, 0x0F4(a2)",      # ARCH_ID = 0x0600_0004
+    "  sw   t2, 0x7E8(a0)",
+    "  lw   t2, 0x0FC(a2)",      # VERSION = 0x0001_0000
+    "  sw   t2, 0x7EC(a0)",
     "  lui  a1, 0x02004",        # a1 = 0x0200_4000，clint 的 mtimecmp
     "  addi t2, zero, 0x123",
     "  sw   t2, 0(a1)",
@@ -45,7 +50,7 @@ SRC = [
     "stop:",
     "  jal  zero, stop",
 ]
-EXPECT = [(RES, 42), (RES + 4, 1), (RES + 8, 0x123), (RES + 12, 0xAB)]
+EXPECT = [(RES - 8, 0x06000004), (RES - 4, 0x00010000), (RES, 42), (RES + 4, 1), (RES + 8, 0x123), (RES + 12, 0xAB)]
 
 prog = assemble(SRC)
 out = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".")
@@ -85,7 +90,7 @@ import Apb4::*;
 import Hart::*;
 import Uart::*;
 import Aclint::*;
-import Plic::*;
+import Aplic::*;
 import SocMpuPkg::*;
 import SocProg::*;
 

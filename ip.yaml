@@ -1,6 +1,6 @@
 name: soc-mpu
 version: 0.1.0
-spec: '0.1'
+spec: '0.3'
 identity:
   slug: soc-mpu-tapeout
   display_name: Single core SoC with an MMU
