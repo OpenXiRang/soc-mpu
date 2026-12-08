@@ -24,7 +24,7 @@ packages:
   kind: ip
   source:
     path: cache
-  digest: sha256:9be8510461a98b797b095a9f7f7c257a
+  digest: sha256:554e3ff03d3ec0027f200ce7e2a41c0f
 - name: hwcore
   version: 0.1.0
   kind: library
