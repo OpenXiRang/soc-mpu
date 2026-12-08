@@ -2,12 +2,11 @@ name: os-matrix
 
 on:
   schedule:
-    - cron: "17 5 1,16 * *"
+    - cron: "41 5 1,16 * *"
   workflow_dispatch:
 
 jobs:
   os:
-    uses: Tape-Out/.github/.github/workflows/os-matrix.yml@main
+    uses: OpenXiRang/.github/.github/workflows/os-matrix.yml@main
     with:
-      profile: "opensbi,rustsbi,kusbi,uboot,linux,freebsd"
-      cmd: "qemu-system-riscv64 --version"
+      profile: "opensbi,freertos,rtthread,nuttx"
