@@ -2,11 +2,11 @@ name: os-matrix
 
 on:
   schedule:
-    - cron: "41 5 1,16 * *"
+    - cron: "23 6 1,16 * *"
   workflow_dispatch:
 
 jobs:
   os:
     uses: OpenXiRang/.github/.github/workflows/os-matrix.yml@main
     with:
-      profile: "opensbi,freertos,rtthread,nuttx"
+      profile: "opensbi,linux,drivers"
